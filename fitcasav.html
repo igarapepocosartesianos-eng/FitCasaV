@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitCasaV - Transforme seu Corpo e Saúde em Casa</title>
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- SEO e Social -->
+  <meta name="description" content="Transforme seu corpo e saúde em casa com o ebook FitCasaV. Guia completo com treinos, nutrição e motivação para resultados reais!">
+  <meta property="og:title" content="FitCasaV - Transforme seu Corpo e Saúde em Casa">
+  <meta property="og:description" content="O guia definitivo para emagrecer, ganhar saúde e autoestima sem sair de casa.">
+  <meta property="og:image" content="https://i.imgur.com/0y0y0y0.png"> <!-- Troque pela URL real da capa do ebook -->
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --primary-color: #28a745;
+      --secondary-color: #fd7e14;
+      --dark-color: #343a40;
+      --light-color: #f8f9fa;
+      --text-color: #495057;
+      --font-family: 'Poppins', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-family); line-height: 1.6; color: var(--text-color); background-color: #fff; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    h1, h2, h3 { color: var(--dark-color); font-weight: 700; line-height: 1.2; margin-bottom: 20px; }
+    h1 { font-size: 3rem; }
+    h2 { font-size: 2.5rem; text-align: center; margin-bottom: 40px; }
+    h3 { font-size: 1.5rem; }
+    p { margin-bottom: 20px; }
+    section { padding: 80px 0; }
+    .main-header {
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+      position: fixed; width:100%; top:0; left:0; z-index:1000;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1); transition:.3s;
+    }
+    .main-header .container { display:flex; justify-content:space-between; align-items:center; padding:15px 20px;}
+    .logo { display:flex; align-items:center; font-size:1.8rem; font-weight:800; color:var(--primary-color); text-decoration:none;}
+    .logo-icon { width:40px;height:40px;background-color:var(--primary-color);border-radius:50%;margin-right:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:20px;}
+    .main-header .btn {
+      background-color: var(--secondary-color); color:white;
+      padding:10px 25px;border-radius:50px;text-decoration:none;font-weight:600;
+      transition:.3s;
+    }
+    .main-header .btn:hover { transform:translateY(-3px); box-shadow:0 5px 15px rgba(253,126,20,0.4);}
+    #hero {
+      background: linear-gradient(135deg,rgba(40,167,69,0.8),rgba(253,126,20,0.8)), url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+      color:white;text-align:center;padding:180px 0 120px;margin-top:70px;
+    }
+    #hero h1 { color:white;font-size:3.5rem;margin-bottom:10px;}
+    #hero p { font-size:1.4rem;max-width:700px;margin:0 auto 30px auto;color:rgba(255,255,255,0.9);}
+    .btn-primary {
+      background-color: var(--secondary-color); color:white;
+      padding:15px 40px;border-radius:50px;text-decoration:none;font-size:1.2rem;font-weight:700;
+      display:inline-block;transition:.3s;border:2px solid var(--secondary-color);
+    }
+    .btn-primary:hover { background-color:transparent;border-color:white;transform:scale(1.05);}
+    .section-light { background-color: var(--light-color);}
+    .section-content { text-align:center;}
+    .section-content h2 { color:var(--dark-color);}
+    .ebook-modules {
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;margin-top:50px;
+    }
+    .module-card {
+      background:white;padding:30px;border-radius:10px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.08);transition:.3s;text-align:left;
+    }
+    .module-card:hover { transform:translateY(-10px); box-shadow:0 10px 30px rgba(0,0,0,0.12);}
+    .module-card h3 { color:var(--primary-color);font-size:1.3rem;margin-bottom:10px;}
+    .module-card p { font-size:.95rem;margin-bottom:0;}
+    .benefits-grid {
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px;margin-top:50px;text-align:center;
+    }
+    .benefit-item { padding:20px;}
+    .benefit-item .icon { font-size:3rem;color:var(--secondary-color);margin-bottom:20px;}
+    .testimonials {
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;
+    }
+    .testimonial-card {
+      background:white;padding:30px;border-radius:10px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.08);font-style:italic;
+    }
+    .testimonial-card p { margin-bottom:20px;}
+    .testimonial-card .author { font-weight:700;color:var(--dark-color);font-style:normal;}
+    .faq-item {
+      background:white;margin-bottom:15px;border-radius:8px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.05);overflow:hidden;
+    }
+    .faq-question {
+      width:100%;padding:20px;font-size:1.1rem;font-weight:600;text-align:left;border:none;background:none;
+      cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:.3s;
+    }
+    .faq-question:hover { background-color:#f4f4f4;}
+    .faq-question::after { content:'+';font-size:1.5rem;color:var(--primary-color);transition:.3s;}
+    .faq-question.active::after { transform:rotate(45deg);}
+    .faq-answer {
+      max-height:0;overflow:hidden;transition:max-height .4s,padding .4s;padding:0 20px;
+    }
+    .faq-answer.active { max-height:500px;padding:0 20px 20px 20px;}
+    #final-cta { background-color:#343a40;color:white;text-align:center;}
+    #final-cta h2 { color:white;}
+    .guarantee { font-size:1.1rem;margin-bottom:30px;color:#ccc;}
+    .guarantee strong { color:#28a745;}
+    /* Selos de segurança */
+    .payment-seals img { margin-right:12px;}
+    .main-footer {
+      background-color:#212529;color:#aaa;text-align:center;padding:40px 20px;
+    }
+    .main-footer p { margin-bottom:10px;}
+    .main-footer a { color:#28a745;text-decoration:none;}
+    @media (max-width:768px) {
+      h1{font-size:2.5rem;} h2{font-size:2rem;} #hero{padding:150px 0 80px;} #hero h1{font-size:2.8rem;} #hero p{font-size:1.1rem;}
+      .main-header .btn{display:none;}
+    }
+  </style>
+</head>
+<body>
+<!-- Cabeçalho -->
+<header class="main-header">
+  <div class="container">
+    <a href="#" class="logo">
+      <div class="logo-icon">❤️</div>
+      FitCasaV
+    </a>
+    <a href="https://seulinkdecompra.com" class="btn">Comprar Agora</a>
+  </div>
+</header>
+<main>
+<!-- Seção Principal (Hero) -->
+<section id="hero">
+  <div class="container">
+    <h1>Transforme Seu Corpo e Saúde Direto da Sua Casa</h1>
+    <p>Chega de dietas milagrosas e treinos impossíveis. Descubra o método passo a passo para conquistar o corpo e a energia que você sempre quis, com o guia definitivo da FitCasaV.</p>
+    
+    <!-- Mockup da capa do ebook -->
+    <img src="https://i.imgur.com/0y0y0y0.png" alt="Capa do Ebook FitCasaV" style="max-width:220px;border-radius:16px;box-shadow:0 8px 32px rgba(40,167,69,.18);margin-bottom:30px;">
+    
+    <a href="#ebook-content" class="btn-primary">QUERO TRANSFORMAR AGORA</a>
+    
+    <!-- Selos de segurança -->
+    <div class="payment-seals" style="margin-top:25px;">
+      <img src="https://i.imgur.com/6QKQ7Qp.png" alt="Pagamento Seguro Hotmart" height="32">
+      <img src="https://i.imgur.com/6QKQ7Qp.png" alt="Site Seguro SSL" height="32">
+      <!-- Troque as URLs acima pelos selos reais se desejar -->
+    </div>
+    
+  </div>
+</section>
+
+<!-- O Problema -->
+<section id="problem" class="section-light">
+  <div class="container section-content">
+    <h2>Você se identifica com isso?</h2>
+    <p>Você se sente perdido(a) com tanta informação contraditória sobre fitness e saúde? Acha que não tem tempo para ir à academia ou cozinhar refeições complexas? Tenta começar uma dieta, mas desiste na primeira semana por falta de resultados e motivação?</p>
+    <p>A frustração de não ver o reflexo do seu esforço no espelho pode ser desanimadora. Mas a boa notícia é que não é sua culpa. O que faltava até hoje era um plano claro, simples e que se encaixasse no seu dia a dia.</p>
+  </div>
+</section>
+
+<!-- A Solução -->
+<section id="solution">
+  <div class="container section-content">
+    <h2>Apresentamos a Solução Definitiva</h2>
+    <p>É aqui que o <strong>ebook "FitCasaV: O Guia Definitivo"</strong> entra em ação. Criamos um método completo que elimina toda a confusão e te entrega exatamente o que você precisa...</p>
+    <p>Esqueça a contagem de calorias obsessiva e treinos de 2 horas. Com a FitCasaV, você aprenderá a construir um estilo de vida saudável de forma inteligente, gastando pouco tempo e obtendo resultados máximos.</p>
+  </div>
+</section>
+
+<!-- O Que Você Vai Encontrar no Ebook -->
+<section id="ebook-content" class="section-light">
+  <div class="container">
+    <h2>O Que Você Vai Encontrar Dentro do Ebook</h2>
+    <div class="ebook-modules">
+      <!-- ... módulos ... (igual ao anterior) ... -->
+      <div class="module-card">
+        <h3>Módulo 1...</h3>
+        <p>Entenda a psicologia por trás dos hábitos...</p>
+      </div>
+      <!-- ... repita os outros módulos ... -->
+      <!-- ... -->
+      <div class="module-card">
+        <h3>Bônus...</h3>
+        <p>Receba planilhas de acompanhamento...</p>
+      </div>
+    </div>
+    
+     <!-- Selos de segurança também aqui se quiser -->
+     <!--
+     <div class="payment-seals" style="margin-top:25px;text-align:center;">
+       <img src="https://i.imgur.com/6QKQ7Qp.png" alt="Pagamento Seguro Hotmart" height="32">
+       <img src="https://i.imgur.com/6QKQ7Qp.png" alt="Site Seguro SSL" height="32">
+     </div>
+     -->
+    
+  </div>
+</section>
+
+<!-- Benefícios -->
+<section id="benefits">
+  <div class="container">
+    <h2>Os Benefícios que Você Sentirá</h2>
+    <div class="benefits-grid">
+      <!-- ... benefícios ... -->
+      <div class="benefit-item"><div class="icon">⚡</div><h3>Mais Energia e Disposição</h3><p>Acorde todos os dias se sentindo revigorado(a)...</p></div>
+      <!-- ... outros benefícios ... -->
+      <div class="benefit-item"><div class="icon">💪</div><h3>Corpo Mais Forte e Definido</h3><p>Perca gordura...</p></div>
+      <div class="benefit-item"><div class="icon">😎</div><h3>Confiança e Autoestima nas Alturas</h3><p>Gostar do que vê no espelho...</p></div>
+      <div class="benefit-item"><div class="icon">🧠</div><h3>Mente Mais Clara e Focada</h3><p>Uma alimentação correta...</p></div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+
+<!-- Depoimentos -->
+<section id="testimonials" class="section-light">
+  <div class="container">
+    <h2>Quem Já Está Transformando a Vida</h2>
+    <div class="testimonials">
+      <!-- ... depoimentos ... -->
+      <div class="testimonial-card"><p>"Sempre achei que não tinha tempo para cuidar de mim..."</p><p class="author">- Carlos, Empresário</p></div>
+      <!-- ... outros depoimentos ... -->
+      <div class="testimonial-card"><p>"Tentei de tudo e sempre desistia..."</p><p class="author">- Ana, Mãe de dois</p></div>
+      <div class="testimonial-card"><p>"Como estudante..."</p><p class="author">- Lucas, Universitário</p></div>
+     </div>
+   </div>
+</section>
+
+<!-- Sobre a FitCasaV -->
+<section id="about">
+   <div class="container section-content">
+     <h2>Por Que Confiar na FitCasaV?</h2>
+     <p>A FitCasaV nasceu da paixão por desmistificar a saúde e o fitness...</p>
+   </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section-light">
+   <div class="container">
+     <h2>Perguntas Frequentes</h2>
+     <!-- FAQ com acessibilidade -->
+     <div class="faq-item">
+       <button class="faq-question" aria-expanded="false">O ebook é para iniciantes ou para quem já treina?</button>
+       <div class="faq-answer"><p>É para todos! O guia é adaptável...</p></div>
+     </div>
+     <!-- ... outros FAQs ... -->
+     <div class="faq-item">
+       <button class="faq-question" aria-expanded="false">Preciso comprar equipamentos caros?</button>
+       <div class="faq-answer"><p>Não! A maioria dos treinos pode ser feita apenas com o peso do corpo...</p></div>
+     </div>
+     <div class="faq-item">
+       <button class="faq-question" aria-expanded="false">Em que formato recebo o ebook e como acesso?</button>
+       <div class="faq-answer"><p>Após a compra, você recebe um link instantâneo para fazer o download do ebook em formato PDF...</p></div>
+     </div>
+     <div class="faq-item">
+       <button class="faq-question" aria-expanded="false">E se eu não gostar do ebook?</button>
+       <div class="faq-answer"><p>Oferecemos uma garantia de satisfação de 7 dias...</p></div>
+     </div>
+   </div>
+</section>
+
+<!-- Chamada Final (CTA) -->
+<section id="final-cta">
+   <div class="container">
+     <h2>Sua Transformação Começa Agora</h2>
+     <p>Não adie mais a saúde e o corpo que você merece...</p>
+     <p class="guarantee"><strong>Garantia de 7 Dias ou Seu Dinheiro de Volta!</strong> Compre sem risco.</p>
+     <!-- Botão final com link real -->
+     <a href="https://seulinkdecompra.com" target="_blank" rel="noopener noreferrer" class="btn-primary">SIM, QUERO MEU EBOOK AGORA!</a>
+
+     <!-- Selos de segurança perto do botão final -->
+     <div class="payment-seals" style="margin-top:25px;">
+       <img src="https://i.imgur.com/6QKQ7Qp.png" alt="Pagamento Seguro Hotmart" height="32">
+       <img src="https://i.imgur.com/6QKQ7Qp.png" alt="Site Seguro SSL" height="32">
+     </div>
+
+   </div>
+</section>
+
+</main>
+
+<!-- Rodapé -->
+<footer class="main-footer">
+   <div class="container">
+     <p>&copy; 2024 FitCasaV. Todos os direitos reservados.</p>
+     <p>Contato: contato@fitcasav.com.br</p>
+     <p><a href="#">Política de Privacidade</a> | <a href="#">Termos de Uso</a></p>
+   </div>
+</footer>
+
+<!-- Botão fixo mobile -->
+<a id="mobile-buy-btn" href="https://seulinkdecompra.com" target="_blank"
+   style="
+   display:none;
+   position:fixed;
+   bottom:20px;
+   left:50%;
+   transform:translateX(-50%);
+   z-index:2000;
+   background:#fd7e14;
+   color:#fff;
+   font-weight:bold;
+   font-size:1.15rem;
+   padding:13px 35px;
+   border-radius:50vw;
+   text-decoration:none;
+   text-align:center;
+   box-shadow:0 2px 12px rgba(253,126,20,.18);
+   ">
+COMPRAR AGORA
+</a>
+
+<script>
+// FAQ Accordion com acessibilidade
+document.querySelectorAll('.faq-question').forEach(button => {
+ button.addEventListener('click', () => {
+   const answer = button.nextElementSibling;
+   const isActive = button.classList.contains('active');
+   // Fecha todos os outros itens
+   document.querySelectorAll('.faq-question').forEach(otherButton => {
+     otherButton.classList.remove('active');
+     otherButton.setAttribute('aria-expanded','false');
+     otherButton.nextElementSibling.classList.remove('active');
+   });
+   // Abre o item clicado se ele não estava ativo
+   if (!isActive) {
+     button.classList.add('active');
+     button.setAttribute('aria-expanded','true');
+     answer.classList.add('active');
+   }
+ });
+});
+
+// Header efeito ao rolar
+window.addEventListener('scroll', () => {
+ const header = document.querySelector('.main-header');
+ if (window.scrollY > 50) {
+   header.style.padding = '10px 0';
+   header.style.boxShadow = '0 4px 15px rgba(0,0,0,0.15)';
+ } else {
+   header.style.padding = '15px 0';
+   header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+ }
+});
+
+// Botão fixo mobile
+function toggleMobileBtn() {
+ const btn = document.getElementById('mobile-buy-btn');
+ if(window.innerWidth <=768){
+   btn.style.display='block';
+ }else{
+   btn.style.display='none';
+ }
+}
+window.addEventListener('resize',toggleMobileBtn);
+window.addEventListener('DOMContentLoaded',toggleMobileBtn);
+
+// Scroll suave para âncoras internas (compatibilidade extra)
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+ anchor.addEventListener('click', function(e) {
+   const target = document.querySelector(this.getAttribute('href'));
+   if (target) {
+     e.preventDefault();
+     target.scrollIntoView({ behavior:'smooth' });
+   }
+ });
+});
+</script>
+
+</body>
+</html>
